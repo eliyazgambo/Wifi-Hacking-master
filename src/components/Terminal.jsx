@@ -386,6 +386,20 @@ export default function Terminal({ onBootDone }) {
     submitCurrent(raw)
   }
 
+  useEffect(() => {
+    const onChoice = (e) => {
+      if (!e.detail) return
+      submitCurrentRef.current(String(e.detail))
+    }
+    window.addEventListener('wh:choice', onChoice)
+    return () => window.removeEventListener('wh:choice', onChoice)
+  }, [])
+
+  const submitCurrentRef = useRef(submitCurrent)
+  useEffect(() => {
+    submitCurrentRef.current = submitCurrent
+  }, [submitCurrent])
+
   return (
     <div className="terminal" ref={scrollRef} onClick={() => inputRef.current && inputRef.current.focus()}>
       {lines.map((l) => (

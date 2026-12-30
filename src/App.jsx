@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import Terminal from './components/Terminal.jsx'
+import LinuxTerminal from './components/LinuxTerminal.jsx'
+import Codes from './components/Codes.jsx'
 import { OPTIONS } from './data/options.js'
 
 const BANNER = `---------------------------------------------------------------------------------------
@@ -12,8 +14,15 @@ const BANNER = `----------------------------------------------------------------
                                                         Coded By BlackHatHacker-Ankit
 ---------------------------------------------------------------------------------------`
 
+const TABS = [
+  { id: 'linux', label: 'Linux Terminal' },
+  { id: 'real', label: 'Real Mode Commands' },
+  { id: 'codes', label: 'Codes' },
+]
+
 export default function App() {
   const [booted, setBooted] = useState(false)
+  const [tab, setTab] = useState('linux')
 
   const actionFor = (id) => {
     switch (id) {
@@ -40,33 +49,30 @@ export default function App() {
         <div className="header-title">
           <span className="logo-dot" />
           Wifi-Hacking.py
-          <span className="badge">WEB EDITION</span>
+          <span className="badge">ONLINE LAB</span>
         </div>
-        <div className="header-sub">Coded By BlackHatHacker-Ankit &middot; web port &middot; educational simulation</div>
+        <div className="header-sub">Coded By BlackHatHacker-Ankit &middot; real Linux in your browser</div>
       </header>
 
       <main className="layout">
         <section className="left">
           <pre className="banner">{BANNER}</pre>
-          <p className="notice">
-            <strong>Real Mode.</strong> A browser has no access to WiFi hardware, so no website can
-            attack networks by itself. Instead, every option here asks you the exact same questions
-            as the original <strong>Wifi-Hacking.py</strong>, builds the <strong>real command</strong>{' '}
-            the script would run, and hands it to you with a copy button. Paste it into a Kali Linux
-            terminal (root) with a monitor-mode WiFi adapter and it executes for real — real
-            packets, real captures, real cracking. Use only on networks you own or are authorized
-            to test.
-          </p>
           <div className="panel">
             <h2>Main Menu</h2>
-            <p className="panel-hint">Click any option — it asks the real questions and gives you the real command.</p>
+            <p className="panel-hint">
+              Same options as the original script. Open the <strong>Linux Terminal</strong> tab to
+              run a real Linux system right here, or use <strong>Real Mode Commands</strong> to
+              build copy-ready commands for a Kali machine with a WiFi adapter.
+            </p>
             <div className="btn-grid">
               {OPTIONS.map((o) => (
                 <button
                   key={o.id}
                   className={'menu-btn' + (o.id === 0 ? ' about-btn' : '')}
-                  disabled={!booted}
-                  title={actionFor(o.id)}
+                  onClick={() => {
+                    setTab('real')
+                    window.dispatchEvent(new CustomEvent('wh:choice', { detail: String(o.id) }))
+                  }}
                 >
                   <span className="num">{o.id === 0 ? '0' : o.id}</span>
                   <span className="lbl">{o.label}</span>
@@ -75,37 +81,62 @@ export default function App() {
               ))}
             </div>
           </div>
-          <div className="panel tools">
-            <h2>Wireless Tools Installer</h2>
-            <p className="panel-hint">
-              The original option (5) installs 30+ security tools — the buttons open that same
-              installer flow in the terminal, each giving you the real install command to run.
-            </p>
-            <div className="chip-row">
-              {['Aircrack-ng', 'Bully', 'Kismet', 'mdk3', 'PixieWPS', 'Reaver', 'wifite', 'airgeddon', 'wifite v2'].map((t) => (
-                <span key={t} className="chip">{t}</span>
-              ))}
-              <span className="chip more">+ 25 more inside option (5)</span>
-            </div>
-          </div>
         </section>
 
         <section className="right">
-          <div className="panel term-panel">
-            <h2>Interactive Terminal</h2>
-            <p className="panel-hint">
-              Same prompts as the Python script. Answer in the input line, or use the buttons on
-              the left for the main menu. Every result ends with a copyable real command.
-            </p>
-            <Terminal onBootDone={() => setBooted(true)} />
+          <div className="tabs">
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                className={'tab' + (tab === t.id ? ' active' : '')}
+                onClick={() => setTab(t.id)}
+              >
+                {t.label}
+              </button>
+            ))}
           </div>
+
+          {tab === 'linux' && (
+            <div className="panel term-panel">
+              <h2>Live Linux Machine</h2>
+              <p className="panel-hint">
+                A real Alpine Linux computer booted inside this page. Type commands, install
+                packages, compile code — it all really runs.
+              </p>
+              <LinuxTerminal />
+            </div>
+          )}
+
+          {tab === 'real' && (
+            <div className="panel term-panel">
+              <h2>Real Mode Commands</h2>
+              <p className="panel-hint">
+                The original prompts build the real command for each option — copy it into a Kali
+                terminal (root, with a WiFi adapter) and it runs for real.
+              </p>
+              <Terminal onBootDone={() => setBooted(true)} />
+            </div>
+          )}
+
+          {tab === 'codes' && (
+            <div className="panel term-panel">
+              <h2>Codes — Original Source</h2>
+              <p className="panel-hint">
+                The complete, unmodified Python source from your zip. Copy it or download it, then
+                run <strong>python3 Wifi-Hacking.py</strong> on Kali Linux.
+              </p>
+              <Codes />
+            </div>
+          )}
         </section>
       </main>
 
       <footer className="footer">
-        Original tool by Ankit Kanojiya (BlackHatHacker-Ankit) &middot; web edition rebuilt for the
-        browser &middot; use only for legal, authorized security testing and education.
+        Original tool by Ankit Kanojiya (BlackHatHacker-Ankit) &middot; Linux runs in-browser via
+        WebAssembly &middot; use only for legal, authorized security testing and education.
       </footer>
     </div>
   )
 }
+
+

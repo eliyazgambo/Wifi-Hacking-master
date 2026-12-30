@@ -2,32 +2,31 @@
 
 ## Product intent & audience
 
-- Web rebuild of a Python Kali Linux WiFi security-testing tool ("Wifi-Hacking" by Ankit Kanojiya) originally distributed as `Wifi-Hacking-master.zip`.
-- Original tool drives real system utilities (airodump-ng, aircrack-ng, crunch, reaver, bully, wifite, airgeddon, PixieWps, etc.) that cannot run in a browser; the web app is an educational, simulation-only replica.
-- User expectation: faithful replica — same banner, menu, prompts, question order, and commands as the original script — with all buttons functioning like a real app. Also expects original code preserved (codes section / zip intact).
+- Web rebuild of the Python Kali Linux WiFi security-testing tool ("Wifi-Hacking" by Ankit Kanojiya, original `Wifi-Hacking-master.zip`), as an interactive educational site.
+- User demanded a real Linux terminal running on the website itself, not externally. Implemented as an in-browser Alpine Linux VM (v86 WebAssembly PC emulator): real kernel, real shell, runs entirely client-side (~60 MB first boot), login `root`.
 - Audience: users wanting an interactive demo/educational version of the terminal tool.
 
 ## Brand personality & voice
 
-- Hacker-terminal aesthetic: green-on-black, ASCII-art banner from the original script.
-- Voice mirrors the original tool's terminal prompts; includes a clear simulation-mode disclaimer (education/demos only).
+- Hacker-terminal aesthetic: green-on-black, original script's ASCII-art banner.
+- Voice mirrors the original tool's terminal prompts; clear simulation/honesty disclaimers where attacks can't actually run.
 
 ## Visual design & UX direction
 
-- Interactive terminal UI plus clickable menu buttons; clicking a button runs the option in the terminal.
-- Terminal accepts typed numeric input like the original script.
-- Each option asks the same prompts in the same order (interface, bssid, channel, file paths), shows the exact command that would run, then streams simulated tool output.
-- Menu coverage: monitor mode start/stop, network scanning, handshake capture, wordlist/rockyou/brute-force crackers, wordlist creation, full wireless-tools installer (30+ tools incl. airgeddon, wifite v2), WPS attacks submenu (Reaver, Bully, wifite, PixieWps), WPS scanning, About Me screen.
-- Structure: data module holding all menu options replicated from the original script; React app with terminal + buttons.
+- App now has three tabs on the right side: **Linux Terminal**, **Real Mode Commands**, **Codes**.
+- Linux Terminal tab: "BOOT LINUX" button launches the v86 Alpine VM with a launch/boot screen; typed commands execute for real (install packages, create files, run tools that don't need WiFi hardware, e.g. crunch, aircrack against a test capture).
+- Real Mode tab: original menu buttons drive an interactive prompt flow (interface, bssid, channel, file paths — same order as the script), then produce copy-ready real commands for pasting into a Kali terminal. Full original menu coverage: monitor mode start/stop, scanning, handshake capture, wordlist/rockyou/brute-force crackers, wordlist creation, wireless-tools installer (30+ tools), WPS attacks submenu (Reaver, Bully, wifite, PixieWps), WPS scanning, About Me.
+- Codes tab: complete unmodified original `Wifi-Hacking.py`, line-numbered, with Copy-all and Download buttons.
+- Structure: data module holding menu options replicated from the script; React (Vite) app; Terminal.jsx wires buttons to terminal; styles for tabs, VM screen, launch screen, codes viewer.
 
 ## Decisions, constraints & rationale
 
-- Deployment previously failed because the project folder contained only the zip with no app; fixed by scaffolding the web app.
-- Simulation chosen because browsers cannot access wireless hardware or run system pentesting tools.
-- Build passes; user can preview then retry deployment.
+- Honest constraint maintained: WiFi attack options (1–4, 10–11) cannot run anywhere in a browser — the VM has no WiFi adapter and browsers can't access wireless hardware. Those options surface real, copy-paste commands instead of faking execution.
+- v86/Alpine chosen as the only genuinely real in-browser Linux option; runs locally after download, no server needed.
+- Earlier deployment failure was due to shipping only the zip; app now scaffolded and build passes.
 
 ## Open questions & assumptions
 
-- Assume user accepts simulated output in place of real tool execution.
-- Whether the original Python source should also be viewable/downloadable in a "codes section" of the site (user mentioned extracting all codes) — not yet confirmed as implemented or desired as a UI feature.
-- No confirmed branding beyond the original ASCII banner.
+- Assume user accepts that WiFi-attack options yield copyable commands rather than real execution; expect possible pushback on this.
+- Original ASCII banner is the only confirmed branding.
+- Whether VM session persistence or additional distro/tools (beyond Alpine base) is wanted is unexplored.
