@@ -23,6 +23,8 @@ const TABS = [
 export default function App() {
   const [booted, setBooted] = useState(false)
   const [tab, setTab] = useState('linux')
+  const [vmReady, setVmReady] = useState(false)
+  const [autoRequest, setAutoRequest] = useState(null)
 
   const actionFor = (id) => {
     switch (id) {
@@ -40,6 +42,21 @@ export default function App() {
       case 11: return 'Finds nearby networks with WPS enabled'
       default: return ''
     }
+  }
+
+  const runInVm = (job) => {
+    setTab('linux')
+    // bump object identity so the same choice can be re-clicked
+    setAutoRequest((prev) => ({ ...prev, ...job, _seq: (prev?._seq || 0) + 1 }))
+  }
+
+  const onMenuPick = (o) => {
+    if (o.id === 0) {
+      setTab('real')
+      window.dispatchEvent(new CustomEvent('wh:choice', { detail: String(o.id) }))
+      return
+    }
+    runInVm({ kind: 'choice', id: o.id, label: o.label })
   }
 
   return (
@@ -60,19 +77,16 @@ export default function App() {
           <div className="panel">
             <h2>Main Menu</h2>
             <p className="panel-hint">
-              Same options as the original script. Open the <strong>Linux Terminal</strong> tab to
-              run a real Linux system right here, or use <strong>Real Mode Commands</strong> to
-              build copy-ready commands for a Kali machine with a WiFi adapter.
+              Click an option and the Linux machine on the right installs the real tools and runs
+              the real commands — live. WiFi-hardware options show their real Kali commands
+              instead (no browser has WiFi access).
             </p>
             <div className="btn-grid">
               {OPTIONS.map((o) => (
                 <button
                   key={o.id}
                   className={'menu-btn' + (o.id === 0 ? ' about-btn' : '')}
-                  onClick={() => {
-                    setTab('real')
-                    window.dispatchEvent(new CustomEvent('wh:choice', { detail: String(o.id) }))
-                  }}
+                  onClick={() => onMenuPick(o)}
                 >
                   <span className="num">{o.id === 0 ? '0' : o.id}</span>
                   <span className="lbl">{o.label}</span>
@@ -100,10 +114,11 @@ export default function App() {
             <div className="panel term-panel">
               <h2>Live Linux Machine</h2>
               <p className="panel-hint">
-                A real Alpine Linux computer booted inside this page. Type commands, install
-                packages, compile code — it all really runs.
+                {vmReady
+                  ? 'Linux is up. Menu options now install and run their real commands here.'
+                  : 'Boot it, then menu options run here automatically.'}
               </p>
-              <LinuxTerminal />
+              <LinuxTerminal autoRequest={autoRequest} onVmStatus={setVmReady} />
             </div>
           )}
 
@@ -138,5 +153,3 @@ export default function App() {
     </div>
   )
 }
-
-
