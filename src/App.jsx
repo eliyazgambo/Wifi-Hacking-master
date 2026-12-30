@@ -49,14 +49,17 @@ export default function App() {
         <section className="left">
           <pre className="banner">{BANNER}</pre>
           <p className="notice">
-            This is a browser replica of the original Python tool. Every menu option, prompt and
-            command from <strong>Wifi-Hacking.py</strong> is reproduced here — the tools it drives
-            (aircrack-ng, airodump-ng, crunch, reaver...) need a WiFi adapter and a Linux system,
-            so all output is a faithful simulation. For learning and demos only.
+            <strong>Real Mode.</strong> A browser has no access to WiFi hardware, so no website can
+            attack networks by itself. Instead, every option here asks you the exact same questions
+            as the original <strong>Wifi-Hacking.py</strong>, builds the <strong>real command</strong>{' '}
+            the script would run, and hands it to you with a copy button. Paste it into a Kali Linux
+            terminal (root) with a monitor-mode WiFi adapter and it executes for real — real
+            packets, real captures, real cracking. Use only on networks you own or are authorized
+            to test.
           </p>
           <div className="panel">
             <h2>Main Menu</h2>
-            <p className="panel-hint">Click any option — it runs in the terminal, exactly like typing its number.</p>
+            <p className="panel-hint">Click any option — it asks the real questions and gives you the real command.</p>
             <div className="btn-grid">
               {OPTIONS.map((o) => (
                 <button
@@ -75,8 +78,8 @@ export default function App() {
           <div className="panel tools">
             <h2>Wireless Tools Installer</h2>
             <p className="panel-hint">
-              The original option (5) lets you install 30+ security tools one by one — the buttons
-              below open that same installer flow in the terminal.
+              The original option (5) installs 30+ security tools — the buttons open that same
+              installer flow in the terminal, each giving you the real install command to run.
             </p>
             <div className="chip-row">
               {['Aircrack-ng', 'Bully', 'Kismet', 'mdk3', 'PixieWPS', 'Reaver', 'wifite', 'airgeddon', 'wifite v2'].map((t) => (
@@ -92,7 +95,7 @@ export default function App() {
             <h2>Interactive Terminal</h2>
             <p className="panel-hint">
               Same prompts as the Python script. Answer in the input line, or use the buttons on
-              the left for the main menu.
+              the left for the main menu. Every result ends with a copyable real command.
             </p>
             <Terminal onBootDone={() => setBooted(true)} />
           </div>

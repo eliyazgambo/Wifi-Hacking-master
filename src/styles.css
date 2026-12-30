@@ -266,6 +266,33 @@ body {
 }
 
 .term-line.white { color: var(--text); }
+
+.term-line-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.term-line-row .term-line { flex: 1; min-width: 0; }
+
+.copy-btn {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--bg);
+  background: var(--green);
+  border: none;
+  border-radius: 4px;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  flex-shrink: 0;
+}
+
+.copy-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+.copy-btn.copied { background: var(--cyan); }
 .term-line.green { color: var(--green); }
 .term-line.yellow { color: var(--yellow); }
 .term-line.red { color: var(--red); }
