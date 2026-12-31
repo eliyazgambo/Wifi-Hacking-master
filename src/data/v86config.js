@@ -1,9 +1,11 @@
-// v86 runtime files (CORS-enabled CDN) + local same-origin Alpine ISO
+// v86 runtime files + Alpine ISO, all from CORS-enabled CDNs (loaded at runtime,
+// never stored in the project — keeps the repo small and publishable).
 const CDN = 'https://cdn.jsdelivr.net/npm/v86@0.5.553/build'
 const BIOS = 'https://cdn.jsdelivr.net/gh/copy/v86@master/bios'
 
-// ISO served from the site's own public/ folder — same-origin, no CORS issues
-export const V86_ISO_URL = '/alpine.iso'
+// Alpine Linux virt ISO (x86, ~49 MB) — GitHub-hosted copy with CORS + range support
+export const V86_ISO_URL =
+  'https://raw.githubusercontent.com/kusogame68/Pocket-linux/main/public/images/alpine.iso'
 export const V86_BIOS_URL = `${BIOS}/seabios.bin`
 export const V86_VGA_BIOS_URL = `${BIOS}/vgabios.bin`
 export const V86_WASM_URL = `${CDN}/v86.wasm`
